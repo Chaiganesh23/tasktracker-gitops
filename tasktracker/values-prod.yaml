@@ -1,6 +1,6 @@
 # PROD overrides - replace PROD_IP with your prod IP (Lab 1)
 app:
-  replicas: 3
+  replicas: 4
   env:
     APP_ENV: prod
 
