@@ -5,4 +5,4 @@ app:
     APP_ENV: dev
 
 ingress:
-  host: tt.DEVCP_IP.sslip.io
+  host: tt.172.25.230.68.sslip.io
