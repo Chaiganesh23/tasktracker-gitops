@@ -5,4 +5,4 @@ app:
     APP_ENV: prod
 
 ingress:
-  host: tt.172.25.230.130.sslip.io
+  host: tt.172.25.232.139.sslip.io
