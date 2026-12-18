@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "tasktracker.fullname" . }}-db
+  labels:
+    {{- include "tasktracker.labels" . | nindent 4 }}
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: {{ .Values.db.storageClassName }}
+  resources:
+    requests:
+      storage: {{ .Values.db.storage }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "tasktracker.fullname" . }}-db
+  labels:
+    {{- include "tasktracker.labels" . | nindent 4 }}
+    app.kubernetes.io/component: db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "tasktracker.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: db
+  template:
+    metadata:
+      labels:
+        {{- include "tasktracker.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: db
+    spec:
+      containers:
+      - name: postgres
+        image: "{{ .Values.db.image.repository }}:{{ .Values.db.image.tag }}"
+        ports:
+        - containerPort: 5432
+        envFrom:
+        - secretRef:
+            name: {{ include "tasktracker.fullname" . }}-db
+        resources:
+          {{- toYaml .Values.db.resources | nindent 10 }}
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/pgsql/data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: {{ include "tasktracker.fullname" . }}-db
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "tasktracker.fullname" . }}-db
+  labels:
+    {{- include "tasktracker.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "tasktracker.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: db
+  ports:
+  - port: 5432
+    targetPort: 5432

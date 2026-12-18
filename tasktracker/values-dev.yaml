@@ -1,0 +1,8 @@
+# DEV overrides - replace DEVCP_IP with your dev-cp IP (Lab 1)
+app:
+  replicas: 1
+  env:
+    APP_ENV: dev
+
+ingress:
+  host: tt.DEVCP_IP.sslip.io

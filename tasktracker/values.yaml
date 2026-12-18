@@ -1,0 +1,36 @@
+# Default values for the tasktracker chart
+
+db:
+  image:
+    repository: quay.io/sclorg/postgresql-16-c9s
+    tag: "latest"
+  storage: 1Gi
+  storageClassName: local-path
+  user: tasks
+  password: Tasks@123
+  database: tasks
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+app:
+  replicas: 2
+  image:
+    repository: adminer
+    tag: "4.8.1"
+  env:
+    APP_ENV: default
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ""

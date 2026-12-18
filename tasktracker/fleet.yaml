@@ -1,0 +1,23 @@
+# Fleet options for this folder (bundle)
+defaultNamespace: tt-fleet
+
+helm:
+  releaseName: tasktracker
+  # chart = this folder; values.yaml = defaults for every cluster
+
+# Per-environment overrides: the first matching entry wins for each cluster
+targetCustomizations:
+- name: dev
+  clusterSelector:
+    matchLabels:
+      env: dev
+  helm:
+    valuesFiles:
+    - values-dev.yaml
+- name: prod
+  clusterSelector:
+    matchLabels:
+      env: prod
+  helm:
+    valuesFiles:
+    - values-prod.yaml

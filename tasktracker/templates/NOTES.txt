@@ -1,0 +1,9 @@
+TaskTracker release "{{ .Release.Name }}" is installed in namespace "{{ .Release.Namespace }}".
+{{- if .Values.ingress.enabled }}
+
+Open:  http://{{ .Values.ingress.host }}
+Login: System = PostgreSQL, Server = {{ include "tasktracker.fullname" . }}-db,
+       Username = {{ .Values.db.user }}, Database = {{ .Values.db.database }}
+{{- end }}
+
+Check:  kubectl -n {{ .Release.Namespace }} get pods,svc,pvc,ingress
